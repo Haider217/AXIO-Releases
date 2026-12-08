@@ -1,0 +1,29 @@
+name: Verify AXIO release checksums
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  verify-preview-downloads:
+    if: startsWith(github.event.release.tag_name, 'axioreference-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the published binary assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir dist
+      - name: Check the published SHA-256 manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          test -s SHA256SUMS.txt
+          test "$(wc -l < SHA256SUMS.txt)" -eq 2
+          grep -Eq "AxioReference.*\.zip$" SHA256SUMS.txt
+          grep -Eq "AxioReference.*\.exe$" SHA256SUMS.txt
+          sha256sum --check --status SHA256SUMS.txt
+          echo "AXIO_PREVIEW_RELEASE_ASSET_SHA256_PASS"
