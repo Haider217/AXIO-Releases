@@ -2,26 +2,37 @@ name: Verify AXIO release checksums
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published AXIO release tag to verify
+        type: string
+        required: true
 permissions:
   contents: read
 jobs:
   verify-preview-downloads:
-    if: startsWith(github.event.release.tag_name, 'axioreference-')
+    if: startsWith(github.event.release.tag_name || inputs.tag, 'axioreference-')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Download the published binary assets
+      - name: Download published binary assets
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        shell: bash
         run: |
+          set -euo pipefail
+          test -n "$RELEASE_TAG"
           mkdir -p dist
-          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir dist
-      - name: Check the published SHA-256 manifest
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir dist
+      - name: Check published SHA-256 manifest
         shell: bash
         run: |
           set -euo pipefail
           cd dist
           test -s SHA256SUMS.txt
+          sed -i 's/\r$//' SHA256SUMS.txt
           test "$(wc -l < SHA256SUMS.txt)" -eq 2
           grep -Eq "AxioReference.*\.zip$" SHA256SUMS.txt
           grep -Eq "AxioReference.*\.exe$" SHA256SUMS.txt
