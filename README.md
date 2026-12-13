@@ -1,5 +1,15 @@
 # AXIO — Public Downloads
 
+## AxioReference — limited free preview pilot (13 December 2026)
+
+**[Bilingual free-preview landing page](https://axioreference-free-preview-2026.haidera-mawash.workers.dev)** · **[Send privacy-safe pilot feedback](https://github.com/Haider217/AXIO-Releases/issues/new?template=axioreference-preview-feedback.yml)**
+
+The pilot page is publicly accessible on Cloudflare Workers **Free**, uses no payment processor and collects no emails or research files. Tester outreach is limited manually; the already-published GitHub preview download itself is **not technically invitation-gated**.
+
+It links only to the existing **v0.32.0 UNSIGNED public preview** below. No production AXIO Cloud account, sync or backup exists in this package; the later Word Office.js work tested on Shiro and the separate v0.33 mock sync branch are **not** part of these distributed binaries. Do not bypass device security to install an unsigned preview. The public feedback form asks for no patient records, confidential research or contact details.
+
+**Monetization status:** free trial and demand validation only. Premium plans, card checkout and paid subscriptions are **not available for purchase** until a secure payment provider and release-ready product are verified.
+
 This repository hosts **downloadable Windows builds, checksums, and release notes only** for the AXIO software family. Application source code, customer data, authentication material, and internal development files are **not hosted here**.
 
 ## Downloads / التنزيلات
