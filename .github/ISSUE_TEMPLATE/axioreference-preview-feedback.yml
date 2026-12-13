@@ -1,0 +1,78 @@
+name: "AxioReference free preview · Feedback / ملاحظات"
+description: "Public feedback for AxioReference v0.32.0 unsigned preview. Do not include any personal, patient, or confidential research data."
+title: "[AxioReference preview] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Free and unsigned Windows preview v0.32.0. No AXIO Cloud synchronization.**
+        This issue is public. **Do not upload patient records, unpublished manuscripts, passwords, research files or identifying information.**
+        
+        **معاينة مجانية غير موقّعة. لا توجد مزامنة سحابية في هذه النسخة.**
+        هذا البلاغ علني؛ لا ترسل بيانات مرضى أو أبحاثاً سرية أو معلومات شخصية.
+  - type: dropdown
+    id: install-type
+    attributes:
+      label: "Installation type / طريقة التشغيل"
+      options:
+        - "Portable ZIP"
+        - "Windows Setup EXE"
+        - "Could not install / لم أتمكن من التثبيت"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: "Windows version / إصدار ويندوز"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+        - "Other / غير ذلك"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "What did you evaluate? / ماذا جربت؟"
+      options:
+        - "Reference library / مكتبة المراجع"
+        - "Import / استيراد"
+        - "Citation formatting / تنسيق الاستشهاد"
+        - "Installation / التثبيت"
+        - "Performance / الأداء"
+        - "Other / غير ذلك"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "What happened? / ماذا حصل؟"
+      description: "Describe behavior using dummy data only."
+      placeholder: "I clicked ... and saw ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect? / شنو كنت تتوقع؟"
+    validations:
+      required: false
+  - type: dropdown
+    id: value
+    attributes:
+      label: "If a separate paid upgrade offered **working** cloud sync and premium support later, would it interest you? / هل تهتم بترقية مدفوعة إذا اكتملت مزامنة سحابية ودعم؟"
+      options:
+        - "Yes / نعم"
+        - "Maybe / ربما"
+        - "No / لا"
+        - "Prefer not to answer / أفضل عدم الإجابة"
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Public-report privacy / خصوصية البلاغ"
+      options:
+        - label: "I confirm this issue contains no patient data, private research, emails, passwords, tokens or personal information. / أؤكد أن البلاغ لا يحتوي على معلومات خاصة أو سرية."
+          required: true
